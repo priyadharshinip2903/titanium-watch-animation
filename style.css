@@ -1,0 +1,502 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  radial-gradient(circle,#0a0a15,#000);
+
+  overflow:hidden;
+}
+
+/* =========================
+   3D SCENE
+========================= */
+
+.scene{
+  perspective:1400px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+  width:240px;
+  height:460px;
+
+  border-radius:25px;
+  padding:15px;
+
+  background:
+  rgba(255,255,255,0.05);
+
+  backdrop-filter:blur(12px);
+
+  border:
+  1px solid rgba(255,255,255,0.1);
+
+  box-shadow:
+  0 0 25px rgba(0,255,255,0.15),
+  0 25px 60px rgba(0,0,0,0.8);
+
+  transform-style:preserve-3d;
+
+  transition:0.6s;
+}
+
+/* ROTATE LIKE VIDEO */
+
+.card:hover{
+  transform:
+  rotateY(18deg)
+  rotateX(10deg)
+  scale(1.03);
+}
+
+/* =========================
+   WATCH CONTAINER
+========================= */
+
+.watch-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+}
+
+/* =========================
+   METAL STRAPS
+========================= */
+
+.strap{
+  width:80px;
+  height:80px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #444,
+    #999,
+    #f5f5f5,
+    #777,
+    #333
+  );
+
+  border-radius:18px;
+
+  position:relative;
+
+  box-shadow:
+  inset 0 0 10px rgba(255,255,255,0.4),
+  0 0 15px rgba(255,255,255,0.1);
+}
+
+/* STRAP DESIGN */
+
+.strap::before{
+  content:"";
+
+  position:absolute;
+  inset:8px;
+
+  border-radius:12px;
+
+  background:
+  repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.3) 0px,
+    rgba(255,255,255,0.25) 10px,
+    rgba(0,0,0,0.3) 20px
+  );
+}
+
+.top{
+  margin-bottom:-20px;
+}
+
+.bottom{
+  margin-top:-20px;
+}
+
+/* =========================
+   WATCH BODY
+========================= */
+
+.watch{
+  width:160px;
+  height:160px;
+
+  border-radius:50%;
+
+  position:relative;
+
+  z-index:2;
+
+  background:
+  radial-gradient(circle,#111,#000);
+
+  border:7px solid silver;
+
+  box-shadow:
+  0 0 20px cyan,
+  inset 0 0 15px rgba(255,255,255,0.2);
+
+  animation:
+  watchGlow 4s linear infinite;
+}
+
+/* INNER RING */
+
+.watch::before{
+  content:"";
+
+  position:absolute;
+  inset:12px;
+
+  border-radius:50%;
+
+  border:
+  2px solid rgba(255,255,255,0.2);
+}
+
+/* =========================
+   NUMBERS
+========================= */
+
+.num{
+  position:absolute;
+
+  color:white;
+
+  font-size:13px;
+  font-weight:bold;
+
+  text-shadow:
+  0 0 8px cyan;
+}
+
+/* NUMBER POSITIONS */
+
+.n1{
+  top:14px;
+  right:42px;
+}
+
+.n2{
+  top:28px;
+  right:18px;
+}
+
+.n3{
+  top:50%;
+  right:8px;
+  transform:translateY(-50%);
+}
+
+.n4{
+  bottom:28px;
+  right:18px;
+}
+
+.n5{
+  bottom:14px;
+  right:42px;
+}
+
+.n6{
+  bottom:4px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.n7{
+  bottom:14px;
+  left:42px;
+}
+
+.n8{
+  bottom:28px;
+  left:18px;
+}
+
+.n9{
+  left:8px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.n10{
+  top:28px;
+  left:14px;
+}
+
+.n11{
+  top:14px;
+  left:38px;
+}
+
+.n12{
+  top:4px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+/* =========================
+   CENTER
+========================= */
+
+.center{
+  width:12px;
+  height:12px;
+
+  border-radius:50%;
+
+  background:silver;
+
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  z-index:10;
+
+  box-shadow:
+  0 0 12px cyan,
+  inset 0 0 6px white;
+}
+
+/* =========================
+   WATCH HANDS
+========================= */
+
+.hand{
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  transform-origin:bottom center;
+}
+
+/* HOUR HAND */
+
+.hour{
+  width:6px;
+  height:40px;
+
+  border-radius:10px;
+
+  background:
+  linear-gradient(
+    to right,
+    #555,
+    #fff,
+    #555
+  );
+
+  box-shadow:
+  0 0 8px white;
+
+  animation:
+  hourRotate 20s linear infinite;
+}
+
+/* MINUTE HAND */
+
+.min{
+  width:4px;
+  height:58px;
+
+  border-radius:10px;
+
+  background:
+  linear-gradient(
+    to right,
+    #555,
+    cyan,
+    #555
+  );
+
+  box-shadow:
+  0 0 10px cyan;
+
+  animation:
+  minRotate 10s linear infinite;
+}
+
+/* SECOND HAND */
+
+.sec{
+  width:2px;
+  height:70px;
+
+  border-radius:10px;
+
+  background:red;
+
+  box-shadow:
+  0 0 12px red;
+
+  animation:
+  secRotate 1s linear infinite;
+}
+
+/* =========================
+   HAND ROTATIONS
+========================= */
+
+@keyframes secRotate{
+
+  from{
+    transform:
+    translate(-50%,-100%)
+    rotate(0deg);
+  }
+
+  to{
+    transform:
+    translate(-50%,-100%)
+    rotate(360deg);
+  }
+}
+
+@keyframes minRotate{
+
+  from{
+    transform:
+    translate(-50%,-100%)
+    rotate(0deg);
+  }
+
+  to{
+    transform:
+    translate(-50%,-100%)
+    rotate(360deg);
+  }
+}
+
+@keyframes hourRotate{
+
+  from{
+    transform:
+    translate(-50%,-100%)
+    rotate(0deg);
+  }
+
+  to{
+    transform:
+    translate(-50%,-100%)
+    rotate(360deg);
+  }
+}
+
+/* =========================
+   WATCH GLOW
+========================= */
+
+@keyframes watchGlow{
+
+  0%{
+    box-shadow:
+    0 0 20px cyan,
+    inset 0 0 15px rgba(255,255,255,0.2);
+  }
+
+  50%{
+    box-shadow:
+    0 0 30px magenta,
+    inset 0 0 20px rgba(255,255,255,0.3);
+  }
+
+  100%{
+    box-shadow:
+    0 0 20px yellow,
+    inset 0 0 15px rgba(255,255,255,0.2);
+  }
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+  margin-top:20px;
+
+  text-align:center;
+
+  color:white;
+}
+
+.content h2{
+  margin-bottom:8px;
+
+  font-size:22px;
+}
+
+.content p{
+  opacity:0.8;
+
+  font-size:14px;
+}
+
+.price{
+  margin:12px 0;
+
+  color:#00f5d4;
+
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+  padding:10px 24px;
+
+  border:none;
+  border-radius:12px;
+
+  background:
+  linear-gradient(
+    45deg,
+    cyan,
+    magenta
+  );
+
+  color:black;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+
+  box-shadow:
+  0 0 20px cyan;
+}
